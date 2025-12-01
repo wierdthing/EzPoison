@@ -46,6 +46,7 @@ EZP.Work = 	{
 		[15] = "Corrosive Poison",
 		[16] = "Dense Sharpening Stone",
 		[17] = "Dissolvent Poison II",
+		[18] = "Dissolvent Poison",
 	},
 	PoisonID = {
 		[1] = {6947,6949,6950,8926,8927,8928},
@@ -65,6 +66,7 @@ EZP.Work = 	{
 		[15] = 47408,
 		[16] = 12404,
 		[17] = 54010,
+		[18] = 54009,
 	},
 	PoisonIcon = {
 		[1] = "Interface\\Icons\\Ability_Poisons",
@@ -84,6 +86,7 @@ EZP.Work = 	{
 		[15] = "Interface\\Icons\\Spell_Nature_CorrosiveBreath",
 		[16] = "Interface\\Icons\\INV_Stone_SharpeningStone_05",
 		[17] = "Interface\\Icons\\Spell_Nature_SlowPoison",
+		[18] = "Interface\\Icons\\Spell_Nature_SlowPoison",
 	}
 }
 
@@ -984,7 +987,7 @@ function EZP:GetValidPoisonIndices()
     if class == "ROGUE" then
         -- Rogues see poisons 1..8, plus the two Sharpening Stones (9..10),
         -- and Frost Oil (14). Exclude 11..13 (spellcaster oils).
-        return {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14,15,17}
+        return {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14,15,17,18}
 
     elseif class == "WARRIOR" then
         -- Warriors typically cannot use Rogue poisons (1..8) anyway,
