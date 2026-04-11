@@ -978,29 +978,28 @@ SlashCmdList['EZPOISON'] = EzPoisonPromt
 SLASH_EZPOISON1 = '/ezpoison'
 SLASH_EZPOISON2 = '/EzPoison'
 
-----------------------------------------------------------------------------
--- Example: Hide items 11..13 (spellcaster oils) from Rogues and Warriors
-----------------------------------------------------------------------------
 function EZP:GetValidPoisonIndices()
     local _, class = UnitClass("player")
 
     if class == "ROGUE" then
-        -- Rogues see poisons 1..8, plus the two Sharpening Stones (9..10),
-        -- and Frost Oil (14). Exclude 11..13 (spellcaster oils).
-        return {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14,15,17}
+        -- Poisons + Frost Oil only
+        return {
+            1, 2, 3, 4, 5, 6, 7, 8, 9,
+            15,
+            16, 18
+        }
 
     elseif class == "WARRIOR" then
-        -- Warriors typically cannot use Rogue poisons (1..8) anyway,
-        -- so maybe just show Sharpening Stones + Frost Oil:
-        -- 9: Elemental Sharpening Stone
-        -- 10: Consecrated Sharpening Stone
-        -- 14: Frost Oil
-        return {9, 10, 14, 16}
+        -- Sharpening stones + Frost Oil
+        return {
+            10, 11, 15, 17
+        }
 
     else
-        -- All other classes see only “universal” items 9..14,
-        -- including the caster oils 11..13.
-        return {9, 10, 11, 12, 13, 14}
+        -- Oils / stones / Frost Oil for other classes
+        return {
+            10, 11, 12, 13, 14, 15, 17
+        }
     end
 end
 
